@@ -55,10 +55,10 @@
 
   /* ---------- category nav ---------- */
   .catnav{position:sticky;top:0;z-index:20;background:var(--dark);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .catnav .wrap{display:flex;gap:4px;flex-wrap:wrap;padding-top:0;padding-bottom:0}
+  .catnav .wrap{display:grid;grid-template-columns:repeat(7,1fr);gap:0;padding-top:0;padding-bottom:0}
   .catnav button{
-    flex:1 1 auto;min-height:48px;padding:12px 14px;border:0;background:transparent;color:#e9e5d8;
-    font-weight:700;font-size:.92rem;letter-spacing:.02em;border-bottom:3px solid transparent;white-space:nowrap;
+    min-height:52px;padding:12px 6px;text-align:center;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#e9e5d8;
+    font-weight:700;font-size:.92rem;letter-spacing:.02em;border-bottom:3px solid transparent;white-space:normal;line-height:1.2;
   }
   .catnav button:hover{color:#fff}
   .catnav button[aria-pressed="true"]{color:#fff;border-bottom-color:var(--red);background:rgba(255,255,255,.06)}
@@ -138,6 +138,7 @@
   .case p{margin:0;color:var(--muted);max-width:62ch}
   .verdict{margin-top:10px;font-weight:800;color:var(--neon);font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
   @media (prefers-color-scheme: light){ .verdict{color:#0c7a3e} }
+  @media (max-width:760px){ .catnav .wrap{grid-template-columns:repeat(2,1fr)} .catnav button:last-child{grid-column:1/-1} }
 
   /* ---------- cities ---------- */
   .cities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
